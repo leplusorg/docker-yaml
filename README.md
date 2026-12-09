@@ -70,8 +70,8 @@ popular formats like:
 ## NPM Packages
 
 Use the `npx` command to run command-line tools coming from npm
-packages. This ensures isolation between the different packages
-(including potentially conflicting dependencies).
+packages. They are installed in the image, so `npx` runs them without
+network access (e.g. with `docker run --net=none`).
 
 ## Software Bill of Materials (SBOM)
 

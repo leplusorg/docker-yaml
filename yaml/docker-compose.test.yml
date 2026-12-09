@@ -4,6 +4,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    # No network, so that npx fails instead of downloading a tool that is
+    # missing from the image.
+    network_mode: none
     command: |
       sh -c '
         set -euo pipefail

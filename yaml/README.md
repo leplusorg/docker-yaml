@@ -8,17 +8,17 @@ Build context for the `leplusorg/yaml` container image. See the
 - `Dockerfile` — the image definition. System packages come from the base
   distribution's package manager and are pinned to exact versions here.
 - `docker-compose.test.yml` — the smoke test run in CI against the built image:
-  the `sut` service checks that the container runs as the non-root user (UID 1000) and that each bundled tool starts.
+  the `sut` service checks that the container runs as the non-root user (UID 1000) and that each bundled tool starts, without network access.
 - `requirements.txt` — the Python tools installed in the image, with their
   pinned versions. The `Dockerfile` installs each one globally with `pipx`, in
   its own virtual environment.
 - `package.json` — the Node.js tools installed in the image, with their pinned
-  versions. The `Dockerfile` installs each entry of `dependencies` globally with
-  `npm install -g`.
+  versions, and, if needed, `overrides` that force patched versions of their
+  dependencies (explained in the `//overrides` entry). The `Dockerfile` links
+  the commands of each entry of `dependencies` into npm's global bin directory.
 - `package-lock.json` — the full npm dependency tree resolved from
-  `package.json`, including transitive dependencies. It is not used by the image
-  build, so the transitive versions actually installed in the image can differ
-  from the ones recorded here.
+  `package.json`, including transitive dependencies. The `Dockerfile` installs
+  exactly this tree into `/opt/npm` with `npm ci`.
 - `node_modules/` — created by a local `npm install`; ignored by Git and not
   part of the image.
 
