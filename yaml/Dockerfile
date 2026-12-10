@@ -38,11 +38,19 @@ RUN pipx ensurepath --global \
     | xargs -n 1 pipx install --global --pip-args=--constraint=/tmp/constraints.txt \
     && rm -f /tmp/requirements.txt /tmp/constraints.txt
 
-COPY package.json /tmp/package.json
+COPY package.json package-lock.json /opt/npm/
 
-RUN jq -r '.dependencies | to_entries[] | "\(.key)@\(.value)"' /tmp/package.json \
-    | xargs -n 1 npm install -g \
-    && rm -f /tmp/package.json
+WORKDIR /opt/npm
+
+# Install the exact dependency tree from package-lock.json (including the
+# overrides in package.json), then link the commands of the packages listed in
+# package.json into npm's global bin directory, where npx finds them without
+# network access.
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
+    && npm cache clean --force \
+    && jq -r '.dependencies | keys[] | "node_modules/\(.)/package.json"' package.json \
+    | xargs jq -r 'if (.bin | type) == "string" then .name | sub("^@[^/]+/"; "") elif (.bin | type) == "object" then .bin | keys[] else empty end' \
+    | while read -r bin; do ln -s "/opt/npm/node_modules/.bin/${bin}" "$(npm prefix -g)/bin/${bin}"; done
 
 RUN adduser \
   --home "${USER_HOME}" \

@@ -4,5 +4,10 @@
   "dependencies": {
     "prettier": "3.10.1",
     "v8r": "6.1.0"
+  },
+  "//overrides": "FIXME: revisit on 2027-01-04. v8r 6.1.0 (the latest) depends on glob ^13.0.0 and minimatch ^10.0.0, but the fixes for GHSA-c6wh-w8c3-cv3g and GHSA-qxr8-q827-836c (glob, fixed in 14.0.6) and GHSA-c859-jr93-m5j4 and GHSA-g3hv-75wg-m249 (minimatch, fixed in 11.0.8) are only in the next major versions. v8r only calls glob() and minimatch(), which glob 14 and minimatch 11 still provide. Remove these overrides once v8r depends on glob >=14.0.6 and minimatch >=11.0.8.",
+  "overrides": {
+    "glob": "14.0.7",
+    "minimatch": "11.0.10"
   }
 }
