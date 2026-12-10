@@ -3,11 +3,11 @@
 Multi-platform Docker container with utilities to process YAML files (`yamllint`, `yamlpath`, `yq`, `json2yaml`...).
 
 [![Dockerfile](https://img.shields.io/badge/GitHub-Dockerfile-blue)](yaml/Dockerfile)
-[![Docker Build](https://github.com/leplusorg/docker-yaml/workflows/Docker/badge.svg)](https://github.com/leplusorg/docker-yaml/actions?query=workflow:"Docker")
+[![Docker Build](https://github.com/leplusorg/docker-yaml/actions/workflows/docker-build-push.yml/badge.svg?branch=main)](https://github.com/leplusorg/docker-yaml/actions?query=workflow:"Docker"+branch:main)
 [![Docker Stars](https://img.shields.io/docker/stars/leplusorg/yaml)](https://hub.docker.com/r/leplusorg/yaml)
 [![Docker Pulls](https://img.shields.io/docker/pulls/leplusorg/yaml)](https://hub.docker.com/r/leplusorg/yaml)
 [![Docker Version](https://img.shields.io/github/v/release/leplusorg/docker-yaml?sort=semver)](https://hub.docker.com/r/leplusorg/yaml)
-[![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/10074/badge)](https://bestpractices.coreinfrastructure.org/projects/10074)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/10074/badge)](https://www.bestpractices.dev/projects/10074)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/leplusorg/docker-yaml/badge)](https://securityscorecards.dev/viewer/?uri=github.com/leplusorg/docker-yaml)
 
 ## Example not using the filesystem
