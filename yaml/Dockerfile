@@ -15,7 +15,7 @@ RUN apk upgrade --no-cache \
     && apk add --no-cache \
     coreutils=9.11-r0 \
     curl=8.23.0-r0 \
-    dasel=2.8.1-r17 \
+    dasel=3.11.2-r0 \
     gawk=5.3.2-r2 \
     git=2.54.1-r0 \
     grep=3.12-r0 \
