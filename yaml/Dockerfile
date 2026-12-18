@@ -13,7 +13,7 @@ SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 
 RUN apk upgrade --no-cache \
     && apk add --no-cache \
-    coreutils=9.11-r0 \
+    coreutils=9.11-r3 \
     curl=8.23.0-r0 \
     dasel=3.11.2-r0 \
     gawk=5.3.2-r2 \
