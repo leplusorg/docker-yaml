@@ -96,7 +96,7 @@ jobs:
           # could read it from the mounted workspace.
           persist-credentials: false
       - name: Lint the YAML files
-        uses: leplusorg/docker-yaml@v3.25.0
+        uses: leplusorg/docker-yaml@cecef689615a91d502d85ad285e2131b4a6926ed # v3.25.0
         with:
           args: yamllint .
 ```
@@ -117,7 +117,7 @@ its output, enable it explicitly:
 
 ```yaml
 - name: Lint the YAML files
-  uses: leplusorg/docker-yaml@v3.25.0
+  uses: leplusorg/docker-yaml@cecef689615a91d502d85ad285e2131b4a6926ed # v3.25.0
   with:
     network: default
     args: yamllint .
@@ -145,10 +145,11 @@ The action runs the `leplusorg/yaml` image matching the release you pin it to:
 reads the version from its own code (the base image version in
 [`yaml/Dockerfile`](yaml/Dockerfile), which is also what names each release),
 so pinning to the release's full commit SHA works the same way and is the
-safest option, since a SHA cannot be moved like a tag can:
+safest option, since a SHA cannot be moved like a tag can. That is the form the
+examples above use:
 
 ```yaml
-- uses: leplusorg/docker-yaml@<full commit SHA of the release> # v3.25.0
+- uses: leplusorg/docker-yaml@cecef689615a91d502d85ad285e2131b4a6926ed # v3.25.0
 ```
 
 Because the image version, the GitHub release and the Git tag are always the
