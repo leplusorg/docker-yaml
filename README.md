@@ -1,6 +1,8 @@
 # YAML
 
-Multi-platform Docker container with utilities to process YAML files (`yamllint`, `yamlpath`, `yq`, `json2yaml`...).
+Multi-platform Docker image and GitHub Action with utilities to lint, query and convert YAML files (`yamllint`, `yamlpath`, `yq`, `prettier`, `json2yaml`...).
+
+Use it as a [GitHub Action](#use-as-a-github-action) or as a [Docker image](https://hub.docker.com/r/leplusorg/yaml).
 
 [![Dockerfile](https://img.shields.io/badge/GitHub-Dockerfile-blue)](yaml/Dockerfile)
 [![Docker Build](https://github.com/leplusorg/docker-yaml/actions/workflows/docker-build-push.yml/badge.svg?branch=main)](https://github.com/leplusorg/docker-yaml/actions?query=workflow:"Docker"+branch:main)
