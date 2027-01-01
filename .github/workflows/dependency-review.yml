@@ -30,4 +30,18 @@ jobs:
             CC0-1.0,
             MIT,
             MIT-0
+          # Dependencies of the pipx apps whose license is not in
+          # allow-licenses, accepted after review: they are installed
+          # unmodified as separate tools in the image. The purls have no
+          # version, so updates pass the check, while a new dependency with
+          # such a license still fails it.
+          # - defusedxml: PSF-2.0, permissive.
+          # - pathspec: MPL-2.0, shipped unmodified.
+          # - yamllint: GPL-3.0, the tool itself, shipped unmodified.
+          # - yamlpath: ISC, permissive.
+          allow-dependencies-licenses: >-
+            pkg:pypi/defusedxml,
+            pkg:pypi/pathspec,
+            pkg:pypi/yamllint,
+            pkg:pypi/yamlpath
           comment-summary-in-pr: always

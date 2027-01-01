@@ -1,4 +1,0 @@
-jsonfmt==0.2.8
-remarshal==2.1.5
-yamllint==1.38.0
-yamlpath==3.9.1
