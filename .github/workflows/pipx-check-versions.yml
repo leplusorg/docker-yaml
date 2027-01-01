@@ -31,7 +31,8 @@ jobs:
           set -euo pipefail
           IFS=$'\n\t'
           rc=0
-          # Read each line from requirements.txt
+          # Read the top-level pins from each pipx/*/requirements.in (the
+          # requirements.txt next to them are locks with every dependency)
           while IFS= read -r line; do
               # Skip empty lines and comments
               if [[ -z "$line" || "$line" =~ ^# ]]; then
@@ -49,5 +50,5 @@ jobs:
                       rc=$((rc+1))
                   fi
               fi
-          done < requirements.txt
+          done < <(cat pipx/*/requirements.in)
           exit ${rc}
