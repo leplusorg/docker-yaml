@@ -96,7 +96,7 @@ jobs:
           # could read it from the mounted workspace.
           persist-credentials: false
       - name: Lint the YAML files
-        uses: leplusorg/docker-yaml@cecef689615a91d502d85ad285e2131b4a6926ed # v3.25.0
+        uses: leplusorg/docker-yaml@6c50905aa0d3bee92b13fa651463dee1eb498bb2 # v2027.1.0
         with:
           args: yamllint .
 ```
@@ -117,7 +117,7 @@ its output, enable it explicitly:
 
 ```yaml
 - name: Lint the YAML files
-  uses: leplusorg/docker-yaml@cecef689615a91d502d85ad285e2131b4a6926ed # v3.25.0
+  uses: leplusorg/docker-yaml@6c50905aa0d3bee92b13fa651463dee1eb498bb2 # v2027.1.0
   with:
     network: default
     args: yamllint .
@@ -148,13 +148,13 @@ SHA works the same way and is the safest option, since a SHA cannot be moved
 like a tag can. That is the form the examples above use:
 
 ```yaml
-- uses: leplusorg/docker-yaml@cecef689615a91d502d85ad285e2131b4a6926ed # v3.25.0
+- uses: leplusorg/docker-yaml@6c50905aa0d3bee92b13fa651463dee1eb498bb2 # v2027.1.0
 ```
 
 Because the image version, the GitHub release and the Git tag are always the
 same value, pinning the action gives you a reproducible tool set without any
 extra configuration, and Dependabot or Renovate can update the pin (using the
-trailing `# v3.25.0` comment) with nothing else to keep in sync.
+trailing `# v2027.1.0` comment) with nothing else to keep in sync.
 
 Versions are calendar versions, `YYYY.M.PATCH`: the image is released every
 month with the package updates merged since the previous release, and the patch
